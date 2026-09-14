@@ -61,3 +61,11 @@ Single prediction requests use `{ "customer": { ... } }`. The supported raw nume
 ## Troubleshooting
 
 If the API reports `model unavailable`, confirm `baseline_xgb_model.pkl` is in the project root and reinstall `xgboost` in the same Python environment used to start Uvicorn. If the browser reports backend unavailable, start FastAPI on port 8000 before starting Vite.
+
+## Live Demo
+- Website: https://your-frontend-url.netlify.app
+- API: https://your-backend-url.onrender.com
+
+## Local Development
+- Frontend: http://localhost:5173
+- Backend: http://localhost:8000
