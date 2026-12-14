@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { LayoutDashboard, Users, Sparkles, Target, BarChart3, Activity, Settings, Menu, Upload, Download, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import './styles.css';
 
-const API = 'http://localhost:8000/api';
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:8000') + '/api';
 const nav = [
   ['Dashboard', LayoutDashboard], ['Customers', Users], ['Prediction', Sparkles],
   ['Retention Optimizer', Target], ['Analytics', BarChart3], ['Model Health', Activity], ['Settings', Settings]

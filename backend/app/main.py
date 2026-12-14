@@ -58,7 +58,7 @@ ACTION_COSTS = {
 DEFAULT_COST = (5, 0.20)
 
 app = FastAPI(title="ChurnAI API", version="1.0.0")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 model: Any = None
 feature_columns: list[str] = []
