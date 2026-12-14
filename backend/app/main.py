@@ -13,7 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = ROOT / "baseline_xgb_model.pkl"
 TRAIN_PATH = ROOT / "X_train.csv"
 TEST_PATH = ROOT / "test_set_with_predictions.csv"
