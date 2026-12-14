@@ -101,8 +101,10 @@ def engineer(df: pd.DataFrame) -> pd.DataFrame:
         df[f"{col}_was_missing"] = df[col].isna().astype(int)
         median = float(train_features[col].median()) if col in train_features else 0.0
         df[col] = pd.to_numeric(df[col], errors="coerce").fillna(median)
-    numeric = [c for c in ["Tenure", "DaySinceLastOrder", "OrderCount", "CouponUsed", "HourSpendOnApp", "OrderAmountHikeFromlastYear", "Complain", "NumberOfAddress", "NumberOfDeviceRegistered", "CashbackAmount"] if c in df]
+    numeric = ["Tenure", "DaySinceLastOrder", "OrderCount", "CouponUsed", "HourSpendOnApp", "OrderAmountHikeFromlastYear", "Complain", "NumberOfAddress", "NumberOfDeviceRegistered", "CashbackAmount"]
     for col in numeric:
+        if col not in df:
+            df[col] = np.nan
         df[col] = pd.to_numeric(df[col], errors="coerce").fillna(float(train_features[col].median()) if col in train_features else 0)
     df["Recency_Score"] = 1 / (1 + df["DaySinceLastOrder"])
     df["Frequency_Score"] = df["OrderCount"] + 0.5 * df["CouponUsed"]
@@ -137,6 +139,7 @@ def predict_frame(frame: pd.DataFrame) -> pd.DataFrame:
     result = frame.copy()
     result["churn_probability"] = probabilities
     result["risk"] = [risk_level(float(p)) for p in probabilities]
+    result["Estimated_CLV"] = X["Estimated_CLV"].values
     return result
 
 
